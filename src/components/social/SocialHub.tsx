@@ -6900,7 +6900,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
                             {activeChatDayLabel}
                           </div>
                         )}
-                        <div className="mx-auto mb-3 flex w-full max-w-[720px] items-start gap-2 rounded-md border border-border/70 bg-card/85 px-3 py-2 text-[11px] text-muted-foreground shadow-sm">
+                        <div className="mx-auto mb-3 flex w-full max-w-[720px] items-start gap-2 rounded-md border border-border/70 bg-card/85 px-3 py-2 text-[11px] text-muted-foreground shadow-xs">
                           <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                           <p>
                             As mensagens e chamadas desta conversa sao protegidas com criptografia de ponta a ponta.
@@ -6936,7 +6936,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
                               >
                                 <div
                                   className={cn(
-                                    'max-w-[85%] rounded-xl px-3 py-2 shadow-sm md:max-w-[72%]',
+                                    'max-w-[85%] rounded-xl px-3 py-2 shadow-xs md:max-w-[72%]',
                                     isMine
                                       ? 'rounded-br-sm border border-primary/35 bg-primary/15 text-foreground'
                                       : 'rounded-bl-sm border border-border/70 bg-card text-foreground',
@@ -7096,7 +7096,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
                         )}
 
                         <form className="flex items-center gap-2" onSubmit={handleSendChatMessage}>
-                          <div className="flex h-11 flex-1 items-center rounded-full border border-border/80 bg-background/80 px-2 shadow-sm">
+                          <div className="flex h-11 flex-1 items-center rounded-full border border-border/80 bg-background/80 px-2 shadow-xs">
                             <button
                               type="button"
                               onClick={() => setIsEmojiPickerOpen((previous) => !previous)}
