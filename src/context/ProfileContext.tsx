@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import type { Database } from '@/integrations/supabase/types';
 import { isValidHandle, normalizeHandle, toHandle } from '@/lib/handleUtils';
 import {
   UserProfile,
@@ -1171,7 +1172,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       const updateWithPayload = (payload: Record<string, unknown>) =>
         supabase
           .from('profiles')
-          .update(payload)
+          .update(payload as Database['public']['Tables']['profiles']['Update'])
           .eq('id', user.id)
           .select()
           .single();
