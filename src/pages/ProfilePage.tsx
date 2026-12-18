@@ -2,7 +2,7 @@ import { ProfilePage as Profile } from '@/components/profile/ProfilePage';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useEffect } from 'react';
 
 const ProfilePageRoute = () => {

@@ -20,7 +20,7 @@ function calculateTDEE(bmr: number, activityMultiplier: number = 1.55): number {
   return bmr * activityMultiplier;
 }
 
-const mealDatabase: Record<string, MealItem[]> = {
+const mealDatabase: Record<'breakfast' | 'lunch' | 'snack' | 'dinner', MealItem[]> = {
   breakfast: [
     { name: 'Ovos Mexidos', portion: '3 unidades', calories: 210, protein: 18, carbs: 2, fat: 15 },
     { name: 'Pão Integral', portion: '2 fatias', calories: 140, protein: 6, carbs: 24, fat: 2 },
@@ -150,10 +150,10 @@ export function generateDietPlan(user: UserForDiet): DietPlan {
   const dinnerCals = dailyCalories * 0.25;
 
   const meals: Meal[] = [
-    createMeal('Café da Manhã', '07:00', selectMeals('breakfast', breakfastCals, mealDatabase.breakfast)),
-    createMeal('Almoço', '12:00', selectMeals('lunch', lunchCals, mealDatabase.lunch)),
-    createMeal('Lanche', '16:00', selectMeals('snack', snackCals, mealDatabase.snack)),
-    createMeal('Jantar', '20:00', selectMeals('dinner', dinnerCals, mealDatabase.dinner)),
+    createMeal('Café da Manhã', '07:00', selectMeals('breakfast', breakfastCals, mealDatabase['breakfast'])),
+    createMeal('Almoço', '12:00', selectMeals('lunch', lunchCals, mealDatabase['lunch'])),
+    createMeal('Lanche', '16:00', selectMeals('snack', snackCals, mealDatabase['snack'])),
+    createMeal('Jantar', '20:00', selectMeals('dinner', dinnerCals, mealDatabase['dinner'])),
   ];
 
   return {

@@ -1,7 +1,7 @@
 import { OnboardingFlow } from '@/components/onboarding/OnboardingFlow';
 import { useAuth } from '@/hooks/useAuth';
 import { useProfile } from '@/hooks/useProfile';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useEffect } from 'react';
 
 const OnboardingPage = () => {

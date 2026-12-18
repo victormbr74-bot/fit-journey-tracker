@@ -76,6 +76,7 @@ export function RunningTracker() {
           setRoute((prev) => {
             if (prev.length > 0) {
               const lastPos = prev[prev.length - 1];
+              if (!lastPos) return [...prev, newPos];
               const dist = calculateDistance(lastPos, newPos);
               setDistance((d) => d + dist);
             }
@@ -105,7 +106,9 @@ export function RunningTracker() {
           setCurrentPosition(newPos);
           setRoute((prev) => {
             if (prev.length > 0) {
-              const dist = calculateDistance(prev[prev.length - 1], newPos);
+              const lastPos = prev[prev.length - 1];
+              if (!lastPos) return [...prev, newPos];
+              const dist = calculateDistance(lastPos, newPos);
               setDistance((d) => d + dist);
             }
             return [...prev, newPos];

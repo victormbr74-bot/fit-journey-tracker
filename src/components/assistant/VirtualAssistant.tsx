@@ -1,5 +1,6 @@
+import { assistantChat } from '@/lib/assistant-chat.functions';
 import { ChangeEvent, FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useProfile } from '@/hooks/useProfile';
 import { generateDietPlan } from '@/lib/dietGenerator';
 import { supabase } from '@/integrations/supabase/client';
@@ -62,12 +63,12 @@ interface AssistantReminder {
 interface ConversationState {
   pendingAction: PendingAction;
   workout: {
-    goal?: WorkoutPlan['goal'];
+    goal?: WorkoutPlan['goal'] | undefined;
     focuses: FocusId[];
-    days?: number;
+    days?: number | undefined;
   };
   reminder: {
-    title?: string;
+    title?: string | undefined;
   };
 }
 
@@ -221,7 +222,11 @@ const normalizeText = (value: string): string =>
 
 const containsAny = (text: string, terms: string[]): boolean => terms.some((term) => text.includes(term));
 
-const pickRandom = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)];
+const pickRandom = <T,>(items: T[]): T => {
+  const item = items[Math.floor(Math.random() * items.length)];
+  if (item === undefined) throw new Error("Cannot pick from an empty list");
+  return item;
+};
 
 const uniqueValues = <T,>(items: T[]): T[] => Array.from(new Set(items));
 
@@ -612,10 +617,10 @@ const buildWorkoutPlan = (
   focuses: FocusId[],
   days: number
 ): WorkoutPlan => {
-  const finalFocuses = focuses.length > 0 ? uniqueValues(focuses) : ['cardio'];
+  const finalFocuses: FocusId[] = focuses.length > 0 ? uniqueValues(focuses) : ['cardio'];
 
   const daysList = Array.from({ length: Math.max(1, Math.min(7, days)) }).map((_, index) => {
-    const focus = finalFocuses[index % finalFocuses.length];
+    const focus = finalFocuses[index % finalFocuses.length] ?? "cardio";
     const label = focusLabels[focus];
     const icon = focus === 'cardio' ? '🏃' : '🏋️';
 
@@ -1022,18 +1027,16 @@ const buildRecentHistory = (): string =>
     ].join('\n\n');
 
     try {
-      const { data, error } = await supabase.functions.invoke('assistant-chat', {
-        body: {
+      const data = await assistantChat({ data: {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: userPrompt },
           ],
           temperature: 0.75,
           maxTokens: 260,
-        },
-      });
+        } });
 
-      if (error || !data || typeof data.reply !== 'string' || !data.reply.trim()) {
+      if (!data || !("reply" in data) || typeof data.reply !== 'string' || !data.reply.trim()) {
         setAiFailures((current) => current + 1);
         return null;
       }
@@ -1079,18 +1082,16 @@ const buildRecentHistory = (): string =>
     ].join('\n\n');
 
     try {
-      const { data, error } = await supabase.functions.invoke('assistant-chat', {
-        body: {
+      const data = await assistantChat({ data: {
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: userPrompt },
           ],
           temperature: 0.6,
           maxTokens: 320,
-        },
-      });
+        } });
 
-      if (error || !data || typeof data.reply !== 'string' || !data.reply.trim()) {
+      if (!data || !("reply" in data) || typeof data.reply !== 'string' || !data.reply.trim()) {
         setAiFailures((current) => current + 1);
         return null;
       }
@@ -1352,6 +1353,7 @@ const buildRecentHistory = (): string =>
         if (pendingChallenges.length === 0) return respond('Voce nao tem desafios pendentes no momento.');
 
         const target = pendingChallenges[0];
+        if (!target) return respond("Voce nao tem desafios pendentes no momento.");
         const result = await completeChallenge(target.id);
         if (result.error) return respond(`Nao consegui concluir agora: ${result.error.message}`);
         return respond(`Perfeito. Marquei como concluido: ${target.challenge?.name}.`);
@@ -1499,7 +1501,7 @@ const buildRecentHistory = (): string =>
     const stored = window.localStorage.getItem(chatStorageKey);
 
     if (!stored) {
-      setMessages([welcomeMessage(profile.name.split(' ')[0])]);
+      setMessages([welcomeMessage(profile.name.split(' ')[0] || profile.name)]);
       setLoadedChatKey(chatStorageKey);
       return;
     }
@@ -1507,13 +1509,13 @@ const buildRecentHistory = (): string =>
     try {
       const parsed = JSON.parse(stored) as AssistantMessage[];
       if (!Array.isArray(parsed) || parsed.length === 0) {
-        setMessages([welcomeMessage(profile.name.split(' ')[0])]);
+        setMessages([welcomeMessage(profile.name.split(' ')[0] || profile.name)]);
       } else {
         setMessages(parsed);
       }
     } catch (error) {
       console.error('Erro ao carregar chat:', error);
-      setMessages([welcomeMessage(profile.name.split(' ')[0])]);
+      setMessages([welcomeMessage(profile.name.split(' ')[0] || profile.name)]);
     }
 
     setLoadedChatKey(chatStorageKey);

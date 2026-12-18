@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/router-compat';
 import {
   Bell,
   Bot,
@@ -62,8 +62,8 @@ const isMissingSocialGlobalStateError = (
 const getUserInitials = (name: string) => {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (!words.length) return 'U';
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  if (words.length === 1) return (words[0] ?? "U").slice(0, 2).toUpperCase();
+  return `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}`.toUpperCase();
 };
 
 export function Sidebar() {

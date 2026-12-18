@@ -4,12 +4,12 @@ export type SocialContentVisibility = 'public' | 'private';
 
 export interface SocialFriend {
   id: string;
-  profileId?: string;
+  profileId?: string | undefined;
   name: string;
   handle: string;
   goal: string;
   addedAt: string;
-  avatarUrl?: string;
+  avatarUrl?: string | undefined;
 }
 
 export interface SocialFriendRequest {
@@ -18,13 +18,13 @@ export interface SocialFriendRequest {
   senderName: string;
   senderHandle: string;
   senderGoal: string;
-  receiverProfileId?: string;
+  receiverProfileId?: string | undefined;
   receiverName: string;
   receiverHandle: string;
   receiverGoal: string;
   status: 'pending' | 'accepted' | 'rejected' | 'canceled';
   createdAt: string;
-  respondedAt?: string;
+  respondedAt?: string | undefined;
 }
 
 export interface SocialClanGoal {
@@ -35,15 +35,15 @@ export interface SocialClanGoal {
   unit: string;
   dueDate: string;
   completed: boolean;
-  pointsAwarded?: number;
-  pointsPenalty?: number;
-  scoredAt?: string;
-  penalizedAt?: string;
-  createdBy?: 'user' | 'personal';
-  requestText?: string;
-  goalType?: 'manual' | 'personal' | 'auto_daily' | 'auto_weekly';
-  autoTemplateId?: string;
-  autoPeriodKey?: string;
+  pointsAwarded?: number | undefined;
+  pointsPenalty?: number | undefined;
+  scoredAt?: string | undefined;
+  penalizedAt?: string | undefined;
+  createdBy?: 'user' | 'personal' | undefined;
+  requestText?: string | undefined;
+  goalType?: 'manual' | 'personal' | 'auto_daily' | 'auto_weekly' | undefined;
+  autoTemplateId?: string | undefined;
+  autoPeriodKey?: string | undefined;
 }
 
 export interface SocialClanChallenge {
@@ -63,7 +63,7 @@ export interface SocialClanAutoGoalTemplate {
   frequency: 'daily' | 'weekly';
   enabled: boolean;
   createdAt: string;
-  updatedAt?: string;
+  updatedAt?: string | undefined;
 }
 
 export interface SocialClan {
@@ -71,28 +71,28 @@ export interface SocialClan {
   name: string;
   description: string;
   memberIds: string[];
-  adminProfileId?: string;
-  adminHandle?: string;
-  adminName?: string;
-  adminFriendId?: string;
-  adminDefinedAt?: string;
+  adminProfileId?: string | undefined;
+  adminHandle?: string | undefined;
+  adminName?: string | undefined;
+  adminFriendId?: string | undefined;
+  adminDefinedAt?: string | undefined;
   createdAt: string;
   goals: SocialClanGoal[];
   challenges: SocialClanChallenge[];
-  autoGoalTemplates?: SocialClanAutoGoalTemplate[];
-  memberPoints?: Record<string, number>;
-  scoreUpdatedAt?: string;
+  autoGoalTemplates?: SocialClanAutoGoalTemplate[] | undefined;
+  memberPoints?: Record<string, number> | undefined;
+  scoreUpdatedAt?: string | undefined;
 }
 
 export interface SocialFeedPost {
   id: string;
-  authorProfileId?: string;
+  authorProfileId?: string | undefined;
   authorName: string;
   authorHandle: string;
   caption: string;
   imageDataUrl: string;
   createdAt: string;
-  visibility?: SocialContentVisibility;
+  visibility?: SocialContentVisibility | undefined;
   likes: number;
   likedByHandles: string[];
   sharedCount: number;
@@ -101,14 +101,14 @@ export interface SocialFeedPost {
 
 export interface SocialStory {
   id: string;
-  authorProfileId?: string;
+  authorProfileId?: string | undefined;
   authorName: string;
   authorHandle: string;
   caption: string;
   imageDataUrl: string;
   createdAt: string;
   expiresAt: string;
-  visibility?: SocialContentVisibility;
+  visibility?: SocialContentVisibility | undefined;
   likes: number;
   likedByHandles: string[];
   sharedCount: number;
@@ -122,7 +122,7 @@ export interface SocialPostComment {
   createdAt: string;
   likes: number;
   likedByHandles: string[];
-  parentCommentId?: string;
+  parentCommentId?: string | undefined;
 }
 
 export interface SocialNotification {
@@ -132,17 +132,17 @@ export interface SocialNotification {
   description: string;
   createdAt: string;
   read: boolean;
-  target?: SocialNotificationTarget;
+  target?: SocialNotificationTarget | undefined;
 }
 
 export interface SocialNotificationTarget {
-  section?: SocialSection;
-  path?: string;
-  friendId?: string;
-  friendHandle?: string;
-  messageId?: string;
-  postId?: string;
-  storyId?: string;
+  section?: SocialSection | undefined;
+  path?: string | undefined;
+  friendId?: string | undefined;
+  friendHandle?: string | undefined;
+  messageId?: string | undefined;
+  postId?: string | undefined;
+  storyId?: string | undefined;
 }
 
 export interface SocialChatMessage {
@@ -151,12 +151,12 @@ export interface SocialChatMessage {
   sender: 'me' | 'friend';
   text: string;
   createdAt: string;
-  postId?: string;
-  storyId?: string;
-  attachmentName?: string;
-  attachmentType?: string;
-  attachmentDataUrl?: string;
-  externalEventId?: string;
+  postId?: string | undefined;
+  storyId?: string | undefined;
+  attachmentName?: string | undefined;
+  attachmentType?: string | undefined;
+  attachmentDataUrl?: string | undefined;
+  externalEventId?: string | undefined;
 }
 
 export interface SocialGlobalChatEvent {
@@ -167,11 +167,11 @@ export interface SocialGlobalChatEvent {
   receiverHandle: string;
   text: string;
   createdAt: string;
-  postId?: string;
-  storyId?: string;
-  attachmentName?: string;
-  attachmentType?: string;
-  attachmentDataUrl?: string;
+  postId?: string | undefined;
+  storyId?: string | undefined;
+  attachmentName?: string | undefined;
+  attachmentType?: string | undefined;
+  attachmentDataUrl?: string | undefined;
 }
 
 export interface SocialState {

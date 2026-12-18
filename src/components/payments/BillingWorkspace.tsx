@@ -1,3 +1,4 @@
+import { createPixOrder } from '@/lib/create_pix_order.functions';
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Copy, QrCode, Receipt, RefreshCcw, Upload, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
@@ -329,16 +330,11 @@ export function BillingWorkspace() {
     setCreatingOrder(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke('create_pix_order', {
-        body: {
+      const data = await createPixOrder({ data: {
           product_key: selectedProductKey,
           professional_id: selectedProfessionalId,
-        },
-      });
+        } });
 
-      if (error) {
-        throw new Error(error.message || 'Falha ao gerar Pix');
-      }
 
       const payload = data as CreatePixOrderResponse;
       if (!payload?.order_id) {
@@ -587,7 +583,7 @@ export function BillingWorkspace() {
                       ))}
                     </SelectContent>
                   </Select>
-                  <p className="text-xs text-muted-foreground">{selectedProduct.description}</p>
+                  <p className="text-xs text-muted-foreground">{selectedProduct?.description ?? ""}</p>
                 </div>
 
                 <div className="space-y-2">

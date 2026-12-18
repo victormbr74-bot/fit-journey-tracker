@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProfessionalWorkspace } from '@/components/professional/ProfessionalWorkspace';
 import { useAuth } from '@/hooks/useAuth';

@@ -1,3 +1,4 @@
+import { adminApproveManual } from '@/lib/admin_approve_manual.functions';
 import { useEffect, useMemo, useState } from 'react';
 import { ShieldCheck, Tags, WalletCards } from 'lucide-react';
 import { toast } from 'sonner';
@@ -236,7 +237,7 @@ export function PricingWorkspace() {
 
   useEffect(() => {
     if (!overrideClientId && linkedClients.length) {
-      setOverrideClientId(linkedClients[0].id);
+      setOverrideClientId(linkedClients[0]?.id ?? '');
     }
   }, [linkedClients, overrideClientId]);
 
@@ -326,10 +327,7 @@ export function PricingWorkspace() {
   const reviewProof = async (proofId: string, action: 'approve' | 'reject') => {
     setReviewingKey(`${action}:${proofId}`);
     try {
-      const { data, error } = await supabase.functions.invoke('admin_approve_manual', {
-        body: { proof_id: proofId, action },
-      });
-      if (error) throw new Error(error.message || 'Falha ao revisar comprovante');
+      const data = await adminApproveManual({ data: { proof_id: proofId, action } });
       if ((data as any)?.error) throw new Error((data as any).error);
       toast.success(action === 'approve' ? 'Comprovante aprovado.' : 'Comprovante rejeitado.');
       await loadAdminData();

@@ -1,0 +1,34 @@
+{
+  "functions": [
+    {
+      "name": "admin_approve_manual",
+      "classification": "internal-only",
+      "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
+      "outcome": "left"
+    },
+    {
+      "name": "assistant-chat",
+      "classification": "internal-only",
+      "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
+      "outcome": "left"
+    },
+    {
+      "name": "create_pix_order",
+      "classification": "internal-only",
+      "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
+      "outcome": "left"
+    },
+    {
+      "name": "fitchat-push",
+      "classification": "internal-only",
+      "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
+      "outcome": "left"
+    },
+    {
+      "name": "pix_webhook",
+      "classification": "webhook receiver",
+      "signal": "Mercado Pago callback verifies x-signature; fixed external URL",
+      "outcome": "left"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/router-compat';
 
 import { useProfile } from '@/hooks/useProfile';
 import { getLevelInfo } from '@/lib/leveling';

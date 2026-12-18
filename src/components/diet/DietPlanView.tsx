@@ -416,10 +416,10 @@ export function DietPlanView() {
     if (!plan) return;
     const validMealIds = new Set(plan.meals.map((meal) => meal.id));
     setMealCompletionState((current) => {
-      const nextCompletedMealIds = current.completedMealIds.filter((mealId) => validMealIds.has(mealId));
+      const nextCompletedMealIds = current.completedMealIds.filter((mealId) => mealId !== undefined && validMealIds.has(mealId));
       const nextAwardedMealKeys = current.awardedMealKeys.filter((key) => {
         const [, mealId] = key.split(':');
-        return validMealIds.has(mealId);
+        return mealId !== undefined && validMealIds.has(mealId);
       });
 
       if (

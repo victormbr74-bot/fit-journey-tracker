@@ -1,5 +1,6 @@
+import { fitchatPush } from '@/lib/fitchat-push.functions';
 import { ChangeEvent, FormEvent, SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/router-compat';
 import {
   ArrowLeft,
   Bell,
@@ -99,12 +100,12 @@ import { useProfile } from '@/hooks/useProfile';
 
 interface SocialHubProps {
   profile: UserProfile;
-  defaultSection?: SocialSection;
-  showSectionTabs?: boolean;
+  defaultSection?: SocialSection | undefined;
+  showSectionTabs?: boolean | undefined;
 }
 
 interface DiscoverableProfile {
-  profileId?: string;
+  profileId?: string | undefined;
   handle: string;
   normalizedHandle: string;
   name: string;
@@ -135,7 +136,7 @@ interface RemotePublicProfileSummaryResult {
 }
 
 interface FriendProfileSummary {
-  profileId?: string;
+  profileId?: string | undefined;
   name: string;
   handle: string;
   goal: string;
@@ -143,8 +144,8 @@ interface FriendProfileSummary {
 }
 
 interface ContactPickerResult {
-  name?: string[];
-  tel?: string[];
+  name?: string[] | undefined;
+  tel?: string[] | undefined;
 }
 
 type NavigatorWithContacts = Navigator & {
@@ -239,7 +240,7 @@ const SOCIAL_GLOBAL_STATE_ID = true;
 const GLOBAL_SYNC_POLL_INTERVAL_MS = 3500;
 const PHONE_REGEX = /^[0-9()+\-\s]{8,20}$/;
 const FIT_CHAT_ENTRY_PATH = '/chat';
-const FIT_CHAT_WEB_PUSH_PUBLIC_KEY = import.meta.env.VITE_FITCHAT_WEB_PUSH_PUBLIC_KEY as string | undefined;
+const FIT_CHAT_WEB_PUSH_PUBLIC_KEY = import.meta.env['VITE_FITCHAT_WEB_PUSH_PUBLIC_KEY'] as string | undefined;
 const APP_NOTIFICATION_ICON = '/favicon.png';
 const APP_NOTIFICATION_BADGE = '/favicon.png';
 const CHAT_QUICK_EMOJIS = [
@@ -270,8 +271,8 @@ const parseProfileAccountVisibility = (value: string | null): SocialContentVisib
   if (!value) return 'public';
   try {
     const parsed = JSON.parse(value) as {
-      accountVisibility?: unknown;
-      visibility?: unknown;
+      accountVisibility?: unknown | undefined;
+      visibility?: unknown | undefined;
     };
     return resolveSocialContentVisibility(parsed.accountVisibility ?? parsed.visibility);
   } catch {
@@ -382,7 +383,7 @@ const sanitizeNotifications = (notifications: unknown): SocialNotification[] => 
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, NOTIFICATION_LIMIT);
 };
-const buildChatEntryPath = (options?: { friendHandle?: string; messageId?: string }) => {
+const buildChatEntryPath = (options?: { friendHandle?: string | undefined; messageId?: string }) => {
   const params = new URLSearchParams();
   const normalizedFriendHandle = normalizeHandle(options?.friendHandle || '');
   if (normalizedFriendHandle) {
@@ -830,7 +831,7 @@ const createSanitizedGlobalSnapshot = (
 const getGlobalSnapshotHash = (snapshot: SocialGlobalSnapshot) => JSON.stringify(snapshot);
 
 const isMissingSocialGlobalStateError = (
-  error: { code?: string; message?: string; details?: string } | null | undefined
+  error: { code?: string | undefined; message?: string | undefined; details?: string } | null | undefined
 ) => {
   if (!error) return false;
   if (error.code === 'PGRST205') return true;
@@ -841,7 +842,7 @@ const isMissingSocialGlobalStateError = (
 };
 
 const isMissingRpcFunctionError = (
-  error: { code?: string; message?: string; details?: string } | null | undefined
+  error: { code?: string | undefined; message?: string | undefined; details?: string } | null | undefined
 ) => {
   if (!error) return false;
   if (error.code === 'PGRST202') return true;
@@ -1269,8 +1270,8 @@ const mergePosts = (...lists: SocialFeedPost[][]): SocialFeedPost[] => {
 const getInitials = (name: string) => {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (!words.length) return '?';
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  if (words.length === 1) return (words[0] ?? "?").slice(0, 2).toUpperCase();
+  return `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}`.toUpperCase();
 };
 
 const DEFAULT_CHAT_AVATAR = '/placeholder.svg';
@@ -1622,7 +1623,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
   }, [profile.points, updateProfile]);
 
   const registerPushSubscriptionForCurrentDevice = useCallback(async (
-    options?: { requestPermission?: boolean; notifyOnError?: boolean }
+    options?: { requestPermission?: boolean | undefined; notifyOnError?: boolean }
   ) => {
     const requestPermission = options?.requestPermission ?? false;
     const notifyOnError = options?.notifyOnError ?? true;
@@ -1762,7 +1763,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
         return;
       }
 
-      const parsed = JSON.parse(stored) as { keepHistory?: unknown };
+      const parsed = JSON.parse(stored) as { keepHistory?: unknown } | undefined;
       setKeepChatHistory(parsed.keepHistory !== false);
     } catch (error) {
       console.error('Erro ao carregar preferencias do FitChat:', error);
@@ -2292,10 +2293,10 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     }
 
     if (!socialState.clans.some((clan) => clan.id === goalClanId)) {
-      setGoalClanId(socialState.clans[0].id);
+      setGoalClanId(socialState.clans[0]?.id ?? '');
     }
     if (!socialState.clans.some((clan) => clan.id === challengeClanId)) {
-      setChallengeClanId(socialState.clans[0].id);
+      setChallengeClanId(socialState.clans[0]?.id ?? '');
     }
   }, [socialState.clans, goalClanId, challengeClanId]);
 
@@ -2336,11 +2337,11 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     if (!stored) return;
 
     try {
-      const parsed = JSON.parse(stored) as { requestText?: string };
+      const parsed = JSON.parse(stored) as { requestText?: string } | undefined;
       if (typeof parsed.requestText === 'string' && parsed.requestText.trim()) {
         setGoalRequestText(parsed.requestText.trim());
         if (!goalClanId && socialState.clans.length) {
-          setGoalClanId(socialState.clans[0].id);
+          setGoalClanId(socialState.clans[0]?.id ?? '');
         }
         toast.info('Solicitacao do Personal carregada na criacao de meta do CLA.');
       }
@@ -2359,11 +2360,11 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     }
 
     if (!socialState.friends.some((friend) => friend.id === activeChatFriendId)) {
-      setActiveChatFriendId(socialState.friends[0].id);
+      setActiveChatFriendId(socialState.friends[0]?.id ?? '');
     }
 
     if (!socialState.friends.some((friend) => friend.id === feedShareFriendId)) {
-      setFeedShareFriendId(socialState.friends[0].id);
+      setFeedShareFriendId(socialState.friends[0]?.id ?? '');
     }
   }, [socialState.friends, activeChatFriendId, feedShareFriendId]);
 
@@ -3010,9 +3011,10 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
             (friend) => normalizeHandle(friend.handle) === normalizedFriendHandle
           );
           if (existingIndex === -1) return;
-          if (nextFriends[existingIndex].profileId) return;
+          const existingFriend = nextFriends[existingIndex];
+          if (!existingFriend || existingFriend.profileId) return;
           nextFriends[existingIndex] = {
-            ...nextFriends[existingIndex],
+            ...existingFriend,
             profileId: friendProfileId,
           };
           return;
@@ -3103,9 +3105,9 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
 
   const canViewContent = useCallback(
     (content: {
-      authorProfileId?: string;
-      authorHandle?: string;
-      visibility?: SocialContentVisibility;
+      authorProfileId?: string | undefined;
+      authorHandle?: string | undefined;
+      visibility?: SocialContentVisibility | undefined;
     }) => {
       const visibility = resolveSocialContentVisibility(content.visibility);
       if (visibility !== 'private') return true;
@@ -3227,7 +3229,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
       try {
         const raw = window.localStorage.getItem(`${SOCIAL_PROFILE_STORAGE_PREFIX}${friend.profileId}`);
         if (!raw) return;
-        const parsed = JSON.parse(raw) as { profilePhotoDataUrl?: unknown };
+        const parsed = JSON.parse(raw) as { profilePhotoDataUrl?: unknown } | undefined;
         if (typeof parsed.profilePhotoDataUrl !== 'string') return;
         const profilePhotoDataUrl = parsed.profilePhotoDataUrl.trim();
         if (!profilePhotoDataUrl) return;
@@ -3517,7 +3519,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
 
   const activeChatDayLabel = useMemo(() => {
     if (!activeChatMessages.length) return '';
-    return formatChatDayLabel(activeChatMessages[0].createdAt);
+    return formatChatDayLabel(activeChatMessages[0]?.createdAt ?? "");
   }, [activeChatMessages]);
 
   useEffect(() => {
@@ -3545,7 +3547,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
       return;
     }
 
-    setPendingChatFriendId(socialState.friends[0].id);
+    setPendingChatFriendId(socialState.friends[0]?.id ?? '');
   }, [activeChatFriendId, pendingChatFriendId, socialState.friends]);
 
   useEffect(() => {
@@ -3798,7 +3800,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
 
   const requestFollowByHandle = async (
     rawHandle: string,
-    options?: { preferredName?: string; preferredGoal?: string; clearInputs?: boolean }
+    options?: { preferredName?: string | undefined; preferredGoal?: string | undefined; clearInputs?: boolean }
   ) => {
     if (remoteGlobalSyncEnabled && !remoteSnapshotLoaded) {
       toast.error('Aguarde a sincronizacao inicial da comunidade e tente novamente.');
@@ -4160,10 +4162,10 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
       unit: string;
       dueDate: string;
       createdBy: 'user' | 'personal';
-      requestText?: string;
-      goalType?: SocialClanGoal['goalType'];
-      autoTemplateId?: string;
-      autoPeriodKey?: string;
+      requestText?: string | undefined;
+      goalType?: SocialClanGoal['goalType'] | undefined;
+      autoTemplateId?: string | undefined;
+      autoPeriodKey?: string | undefined;
     }
   ) => {
     if (!clanId) return false;
@@ -5147,8 +5149,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     const messagePreview = text.trim().slice(0, 160);
     if (!messagePreview) return;
 
-    const { error } = await supabase.functions.invoke('fitchat-push', {
-      body: {
+    const data = await fitchatPush({ data: {
         receiver_handle: normalizedReceiverHandle,
         sender_name: profile.name,
         sender_handle: profileHandle,
@@ -5156,11 +5157,10 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
         post_id: postId || null,
         story_id: storyId || null,
         target_path: buildChatEntryPath({ friendHandle: profileHandle }),
-      },
-    });
+      } });
 
-    if (error) {
-      console.error('Erro ao enviar push do FitChat:', error);
+    if (!data) {
+      console.error('Erro ao enviar push do FitChat');
     }
   };
 
@@ -5251,7 +5251,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     const targetFriendId =
       friendId ||
       pendingChatFriendId ||
-      (filteredChatFriends.length ? filteredChatFriends[0].id : '');
+      (filteredChatFriends.length ? filteredChatFriends[0]?.id ?? "" : '');
 
     if (!targetFriendId) {
       toast.error('Selecione um contato para iniciar o FitChat.');
@@ -6772,7 +6772,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
                     {chatFriendConversations.map(({ friend, lastMessage, unreadCount }) => {
                       const isPending = friend.id === pendingChatFriendId;
                       const isActive = friend.id === activeChatFriendId;
-                      const preview = formatChatPreview(lastMessage);
+                      const preview = formatChatPreview(lastMessage ?? null);
                       const lastTime = lastMessage ? formatChatListTime(lastMessage.createdAt) : '';
                       const hasConversation = Boolean(lastMessage);
                       const highlightRow = isPending || isActive;
@@ -7009,7 +7009,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
                                   {!!message.postId && (
                                     <button
                                       type="button"
-                                      onClick={() => openChatSharedPostPreview(message.postId)}
+                                      onClick={() => openChatSharedPostPreview(message.postId ?? "")}
                                       className="mt-1 text-xs font-medium text-primary underline-offset-2 hover:underline"
                                     >
                                       Abrir post compartilhado
@@ -7018,7 +7018,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
                                   {!message.postId && !!message.storyId && (
                                     <button
                                       type="button"
-                                      onClick={() => openChatSharedStoryPreview(message.storyId)}
+                                      onClick={() => openChatSharedStoryPreview(message.storyId ?? "")}
                                       className="mt-1 text-xs font-medium text-primary underline-offset-2 hover:underline"
                                     >
                                       Abrir story compartilhada

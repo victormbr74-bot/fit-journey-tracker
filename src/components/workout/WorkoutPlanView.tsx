@@ -409,10 +409,10 @@ export function WorkoutPlanView() {
     if (!plan) return;
     const validDayIds = new Set(plan.days.map((day) => day.id));
     setCompletionState((current) => {
-      const nextCompletedDayIds = current.completedDayIds.filter((dayId) => validDayIds.has(dayId));
+      const nextCompletedDayIds = current.completedDayIds.filter((dayId) => dayId !== undefined && validDayIds.has(dayId));
       const nextAwardedDayKeys = current.awardedDayKeys.filter((key) => {
         const [, dayId] = key.split(':');
-        return validDayIds.has(dayId);
+        return dayId !== undefined && validDayIds.has(dayId);
       });
 
       if (
@@ -875,7 +875,7 @@ export function WorkoutPlanView() {
                 onAddExercise={() => openAddExerciseDialog(day.id)}
                 onEditDay={() => openEditDayDialog(day)}
                 onDeleteDay={() => handleDeleteDay(day.id)}
-                onEditExercise={(index) => openEditExerciseDialog(day.id, day.exercises[index], index)}
+                onEditExercise={(index) => { const exercise = day.exercises[index]; if (exercise) openEditExerciseDialog(day.id, exercise, index); }}
                 onDeleteExercise={(index) => handleDeleteExercise(day.id, index)}
               />
             ))

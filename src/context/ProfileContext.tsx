@@ -174,23 +174,23 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       const parsedRaw = JSON.parse(stored) as Record<string, unknown>;
       const parsed = parsedRaw as Partial<typeof backendCapabilitiesRef.current>;
       const legacyHandleRpcAvailable =
-        typeof parsedRaw.handleRpcAvailable === 'boolean'
-          ? parsedRaw.handleRpcAvailable
+        typeof parsedRaw['handleRpcAvailable'] === 'boolean'
+          ? parsedRaw['handleRpcAvailable']
           : undefined;
       backendCapabilitiesRef.current = {
         ...backendCapabilitiesRef.current,
         ...parsed,
         reserveHandleRpcAvailable:
-          typeof parsedRaw.reserveHandleRpcAvailable === 'boolean'
-            ? parsedRaw.reserveHandleRpcAvailable
+          typeof parsedRaw['reserveHandleRpcAvailable'] === 'boolean'
+            ? parsedRaw['reserveHandleRpcAvailable']
             : legacyHandleRpcAvailable ?? backendCapabilitiesRef.current.reserveHandleRpcAvailable,
         handleAvailabilityRpcAvailable:
-          typeof parsedRaw.handleAvailabilityRpcAvailable === 'boolean'
-            ? parsedRaw.handleAvailabilityRpcAvailable
+          typeof parsedRaw['handleAvailabilityRpcAvailable'] === 'boolean'
+            ? parsedRaw['handleAvailabilityRpcAvailable']
             : legacyHandleRpcAvailable ?? backendCapabilitiesRef.current.handleAvailabilityRpcAvailable,
         handleSearchRpcAvailable:
-          typeof parsedRaw.handleSearchRpcAvailable === 'boolean'
-            ? parsedRaw.handleSearchRpcAvailable
+          typeof parsedRaw['handleSearchRpcAvailable'] === 'boolean'
+            ? parsedRaw['handleSearchRpcAvailable']
             : backendCapabilitiesRef.current.handleSearchRpcAvailable,
       };
     } catch {
@@ -253,7 +253,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       const { data, error } = await supabase.rpc('search_profiles_by_handle', {
         query_text: normalizedHandle,
         limit_count: 30,
-        exclude_profile_id: excludeProfileId,
+        exclude_profile_id: excludeProfileId ?? undefined,
       });
 
       if (error) {
@@ -365,7 +365,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
 
       const { data, error } = await supabase.rpc('reserve_unique_profile_handle', {
         seed_input: normalizedSeed,
-        exclude_profile_id: excludeProfileId,
+        exclude_profile_id: excludeProfileId ?? undefined,
       });
 
       if (error) {
@@ -409,7 +409,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       if (backendCapabilitiesRef.current.handleAvailabilityRpcAvailable) {
         const { data, error } = await supabase.rpc('is_profile_handle_available', {
           handle_input: normalizedHandle,
-          exclude_profile_id: excludeProfileId,
+          exclude_profile_id: excludeProfileId ?? undefined,
         });
 
         if (error) {
@@ -925,24 +925,24 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
         };
 
         if (backendCapabilitiesRef.current.handleColumnAvailable) {
-          payload.handle = selectedHandle;
+          payload['handle'] = selectedHandle;
         }
         if (backendCapabilitiesRef.current.phoneColumnAvailable) {
-          payload.phone = profileData.phone || user.phone || null;
+          payload['phone'] = profileData['phone'] || user['phone'] || null;
         }
         if (backendCapabilitiesRef.current.profileTypeColumnAvailable) {
-          payload.profile_type = isProfileType(profileData.profile_type)
+          payload['profile_type'] = isProfileType(profileData['profile_type'])
             ? profileData.profile_type
             : user.profileType || 'client';
         }
         if (backendCapabilitiesRef.current.personalPackageColumnAvailable) {
-          payload.has_personal_package = Boolean(profileData.has_personal_package);
+          payload['has_personal_package'] = Boolean(profileData['has_personal_package']);
         }
         if (backendCapabilitiesRef.current.nutritionistPackageColumnAvailable) {
-          payload.has_nutritionist_package = Boolean(profileData.has_nutritionist_package);
+          payload['has_nutritionist_package'] = Boolean(profileData['has_nutritionist_package']);
         }
         if (backendCapabilitiesRef.current.professionalSubscriptionColumnAvailable) {
-          payload.professional_subscription_active = Boolean(profileData.professional_subscription_active);
+          payload['professional_subscription_active'] = Boolean(profileData['professional_subscription_active']);
         }
 
         return payload;
@@ -1047,7 +1047,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
         }
 
         console.error('Error creating profile:', error);
-        return { error: new Error(error.message) };
+        return { error: new Error(error?.message || "Profile update returned no data") };
       }
 
       const mappedProfile: UserProfile = {
@@ -1135,35 +1135,35 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
         };
 
         // Account type is chosen during registration/onboarding and cannot be changed in profile edit.
-        delete payload.profile_type;
+        delete payload['profile_type'];
         // Package flags are controlled by payment flow/webhooks.
-        delete payload.has_personal_package;
-        delete payload.has_nutritionist_package;
+        delete payload['has_personal_package'];
+        delete payload['has_nutritionist_package'];
         // Admin flag must never be client-editable.
-        delete payload.is_admin;
+        delete payload['is_admin'];
         // Subscription activation must be controlled by backend/payment flow.
-        delete payload.professional_subscription_active;
+        delete payload['professional_subscription_active'];
 
         if (!backendCapabilitiesRef.current.handleColumnAvailable) {
-          delete payload.handle;
+          delete payload['handle'];
         } else if (typeof nextHandle === 'string') {
-          payload.handle = nextHandle;
+          payload['handle'] = nextHandle;
         }
 
         if (!backendCapabilitiesRef.current.phoneColumnAvailable) {
-          delete payload.phone;
+          delete payload['phone'];
         }
         if (!backendCapabilitiesRef.current.profileTypeColumnAvailable) {
-          delete payload.profile_type;
+          delete payload['profile_type'];
         }
         if (!backendCapabilitiesRef.current.personalPackageColumnAvailable) {
-          delete payload.has_personal_package;
+          delete payload['has_personal_package'];
         }
         if (!backendCapabilitiesRef.current.nutritionistPackageColumnAvailable) {
-          delete payload.has_nutritionist_package;
+          delete payload['has_nutritionist_package'];
         }
         if (!backendCapabilitiesRef.current.professionalSubscriptionColumnAvailable) {
-          delete payload.professional_subscription_active;
+          delete payload['professional_subscription_active'];
         }
 
         return payload;
@@ -1214,9 +1214,9 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
         ({ data, error } = await updateWithPayload(payload));
       }
 
-      if (error) {
+      if (error || !data) {
         console.error('Error updating profile:', error);
-        return { error: new Error(error.message) };
+        return { error: new Error(error?.message || "Profile update returned no data") };
       }
 
       const mappedProfile: UserProfile = {

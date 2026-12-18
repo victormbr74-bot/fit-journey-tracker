@@ -33,11 +33,11 @@ export interface UserProfile {
   handle: string;
   email: string;
   profile_type: ProfileType;
-  is_admin?: boolean;
+  is_admin?: boolean | undefined;
   has_personal_package: boolean;
   has_nutritionist_package: boolean;
   professional_subscription_active: boolean;
-  phone?: string;
+  phone?: string | undefined;
   birthdate: string; // ISO date string
   age: number;
   weight: number;
@@ -46,30 +46,30 @@ export interface UserProfile {
   muscle_groups: string[];
   training_frequency: number;
   points: number;
-  spotify_playlist?: string;
-  youtube_playlist?: string;
-  created_at?: string;
-  updated_at?: string;
+  spotify_playlist?: string | undefined;
+  youtube_playlist?: string | undefined;
+  created_at?: string | undefined;
+  updated_at?: string | undefined;
 }
 
 export interface WeightEntry {
-  id?: string;
-  user_id?: string;
+  id?: string | undefined;
+  user_id?: string | undefined;
   date: Date;
   weight: number;
-  recorded_at?: string;
+  recorded_at?: string | undefined;
 }
 
 export interface RunSession {
   id: string;
-  user_id?: string;
+  user_id?: string | undefined;
   date: Date;
   duration: number; // in seconds
   distance: number; // in km
   avgSpeed: number; // km/h
   route: { lat: number; lng: number }[];
   calories: number;
-  recorded_at?: string;
+  recorded_at?: string | undefined;
 }
 
 export interface Challenge {
@@ -91,9 +91,9 @@ export interface UserChallengeProgress {
   challenge_id: string;
   current_value: number;
   is_completed: boolean;
-  completed_at?: string;
+  completed_at?: string | undefined;
   assigned_date: string;
-  challenge?: Challenge;
+  challenge?: Challenge | undefined;
 }
 
 export type Goal = {

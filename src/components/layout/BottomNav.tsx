@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/router-compat';
 import { Bell, Home, ImagePlus, SquarePlay, User } from 'lucide-react';
 
 import { useProfile } from '@/hooks/useProfile';

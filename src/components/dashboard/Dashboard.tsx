@@ -37,7 +37,7 @@ export function Dashboard() {
 
   // Calculate weight change
   const weightChange = weightHistory.length >= 2
-    ? weightHistory[weightHistory.length - 1].weight - weightHistory[weightHistory.length - 2].weight
+    ? (weightHistory.at(-1)?.weight ?? 0) - (weightHistory.at(-2)?.weight ?? 0)
     : 0;
 
   const goalLabel = GOALS.find(g => g.id === profile.goal)?.label || 'Não definido';

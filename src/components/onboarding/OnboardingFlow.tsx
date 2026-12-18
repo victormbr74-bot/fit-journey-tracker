@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
@@ -252,7 +252,7 @@ export function OnboardingFlow() {
       },
     };
 
-    const config = stepConfig[steps[currentStep]];
+    const config = stepConfig[steps[currentStep] ?? "birthdate"];
     const Icon = config.icon;
 
     return (
