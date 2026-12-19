@@ -22,13 +22,13 @@ export type User = {
 
 const mapUser = (supaUser: SupabaseUser | null): User | null => {
   if (!supaUser) return null;
-  const metadataProfileType = supaUser.user_metadata?['profile_type'];
+  const metadataProfileType = supaUser.user_metadata?.['profile_type'];
   const profileType = isProfileType(metadataProfileType) ? metadataProfileType : 'client';
   return {
     id: supaUser.id,
     email: supaUser.email || '',
-    name: supaUser.user_metadata?['name'] || supaUser.email?.split('@')[0] || 'Usuario',
-    phone: supaUser['phone'] || supaUser.user_metadata?['phone'] || '',
+    name: supaUser.user_metadata?.['name'] || supaUser.email?.split('@')[0] || 'Usuario',
+    phone: supaUser['phone'] || supaUser.user_metadata?.['phone'] || '',
     profileType,
   };
 };
@@ -54,7 +54,7 @@ type AuthProviderProps = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 const isInvalidRefreshTokenError = (
-  error: { message?: string | undefined; status?: number } | null | undefined
+  error: { message?: string | undefined; status?: number | undefined } | null | undefined
 ) => {
   if (!error) return false;
   const message = (error.message || '').toLowerCase();

@@ -219,7 +219,7 @@ function generateEndurancePlan(): WorkoutDay[] {
       focus: 'Força + Resistência',
       exercises: [
         ...exerciseDatabase['legs'].slice(0, 3),
-        exerciseDatabase['chest'][3],
+        ...exerciseDatabase['chest'].slice(3, 4),
         ...exerciseDatabase['core'],
       ],
       estimatedMinutes: 50,

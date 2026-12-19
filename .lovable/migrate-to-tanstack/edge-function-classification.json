@@ -4,25 +4,25 @@
       "name": "admin_approve_manual",
       "classification": "internal-only",
       "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "assistant-chat",
       "classification": "internal-only",
       "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "create_pix_order",
       "classification": "internal-only",
       "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "fitchat-push",
       "classification": "internal-only",
       "signal": "Called only under src; Deno serve has npm equivalent; authorization preserved",
-      "outcome": "left"
+      "outcome": "migrated"
     },
     {
       "name": "pix_webhook",

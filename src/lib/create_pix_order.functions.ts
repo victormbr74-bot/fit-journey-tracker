@@ -99,7 +99,7 @@ export const createPixOrder = createServerFn({ method: 'POST' })
     const { data: resolvedPrice, error: resolvePriceError } = await adminClient.rpc('resolve_order_price', {
       p_client_id: user.id,
       p_product_key: productKey,
-      p_professional_id: professionalId ?? undefined,
+      ...(professionalId ? { p_professional_id: professionalId } : {}),
     });
 
     if (resolvePriceError) {
@@ -214,7 +214,7 @@ export const createPixOrder = createServerFn({ method: 'POST' })
         currency: resolvedRow.currency || 'BRL',
         description: paymentDescription,
         payerEmail: profile.email || user.email || 'cliente@soufit.local',
-        payerName: profile['name'] || user.user_metadata?['name']?.toString() || 'Cliente SouFit',
+        payerName: profile['name'] || user.user_metadata?.['name']?.toString() || 'Cliente SouFit',
         externalReference: createdOrder.id,
         notificationUrl: webhookUrl || undefined,
         expiresAt: expiresAt || undefined,

@@ -383,7 +383,7 @@ const sanitizeNotifications = (notifications: unknown): SocialNotification[] => 
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, NOTIFICATION_LIMIT);
 };
-const buildChatEntryPath = (options?: { friendHandle?: string | undefined; messageId?: string }) => {
+const buildChatEntryPath = (options?: { friendHandle?: string | undefined; messageId?: string | undefined }) => {
   const params = new URLSearchParams();
   const normalizedFriendHandle = normalizeHandle(options?.friendHandle || '');
   if (normalizedFriendHandle) {
@@ -1656,6 +1656,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
         return false;
       }
 
+      await navigator.serviceWorker.register("/fitchat-sw.js");
       const registration = await navigator.serviceWorker.ready;
       let subscription = await (registration as any).pushManager.getSubscription();
       if (!subscription) {
@@ -1764,7 +1765,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
       }
 
       const parsed = JSON.parse(stored) as { keepHistory?: unknown } | undefined;
-      setKeepChatHistory(parsed.keepHistory !== false);
+      setKeepChatHistory(parsed?.keepHistory !== false);
     } catch (error) {
       console.error('Erro ao carregar preferencias do FitChat:', error);
       setKeepChatHistory(true);
@@ -2338,7 +2339,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
 
     try {
       const parsed = JSON.parse(stored) as { requestText?: string } | undefined;
-      if (typeof parsed.requestText === 'string' && parsed.requestText.trim()) {
+      if (typeof parsed?.requestText === 'string' && parsed.requestText.trim()) {
         setGoalRequestText(parsed.requestText.trim());
         if (!goalClanId && socialState.clans.length) {
           setGoalClanId(socialState.clans[0]?.id ?? '');
@@ -3230,7 +3231,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
         const raw = window.localStorage.getItem(`${SOCIAL_PROFILE_STORAGE_PREFIX}${friend.profileId}`);
         if (!raw) return;
         const parsed = JSON.parse(raw) as { profilePhotoDataUrl?: unknown } | undefined;
-        if (typeof parsed.profilePhotoDataUrl !== 'string') return;
+        if (typeof parsed?.profilePhotoDataUrl !== 'string') return;
         const profilePhotoDataUrl = parsed.profilePhotoDataUrl.trim();
         if (!profilePhotoDataUrl) return;
         entries.set(friend.profileId, profilePhotoDataUrl);
@@ -5149,6 +5150,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     const messagePreview = text.trim().slice(0, 160);
     if (!messagePreview) return;
 
+    try {
     const data = await fitchatPush({ data: {
         receiver_handle: normalizedReceiverHandle,
         sender_name: profile.name,
@@ -5161,6 +5163,9 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
 
     if (!data) {
       console.error('Erro ao enviar push do FitChat');
+    }
+    } catch (error) {
+      console.error("Erro ao enviar push do FitChat:", error);
     }
   };
 

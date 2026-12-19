@@ -253,7 +253,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       const { data, error } = await supabase.rpc('search_profiles_by_handle', {
         query_text: normalizedHandle,
         limit_count: 30,
-        exclude_profile_id: excludeProfileId ?? undefined,
+        ...(excludeProfileId ? { exclude_profile_id: excludeProfileId } : {}),
       });
 
       if (error) {
@@ -365,7 +365,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
 
       const { data, error } = await supabase.rpc('reserve_unique_profile_handle', {
         seed_input: normalizedSeed,
-        exclude_profile_id: excludeProfileId ?? undefined,
+        ...(excludeProfileId ? { exclude_profile_id: excludeProfileId } : {}),
       });
 
       if (error) {
@@ -409,7 +409,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       if (backendCapabilitiesRef.current.handleAvailabilityRpcAvailable) {
         const { data, error } = await supabase.rpc('is_profile_handle_available', {
           handle_input: normalizedHandle,
-          exclude_profile_id: excludeProfileId ?? undefined,
+          ...(excludeProfileId ? { exclude_profile_id: excludeProfileId } : {}),
         });
 
         if (error) {
