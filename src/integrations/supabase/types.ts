@@ -639,6 +639,10 @@ export type Database = {
           source_scope: string
         }[]
       }
+      get_social_global_state: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       has_active_professional_subscription: {
         Args: { target_profile_id?: string }
         Returns: boolean
@@ -723,6 +727,45 @@ export type Database = {
           name: string
           profile_id: string
         }[]
+      }
+      social_author_matches: {
+        Args: { p_handle: string; p_item: Json; p_user_id: string }
+        Returns: boolean
+      }
+      social_content_is_visible: {
+        Args: {
+          p_handle: string
+          p_item: Json
+          p_requests: Json
+          p_user_id: string
+        }
+        Returns: boolean
+      }
+      social_merge_comments: {
+        Args: {
+          p_handle: string
+          p_name: string
+          p_new_comments: Json
+          p_old_comments: Json
+        }
+        Returns: Json
+      }
+      social_merge_likes: {
+        Args: { p_handle: string; p_new_item: Json; p_old_item: Json }
+        Returns: Json
+      }
+      social_request_involves_user: {
+        Args: { p_handle: string; p_request: Json; p_user_id: string }
+        Returns: boolean
+      }
+      sync_social_global_state: {
+        Args: {
+          p_chat_events: Json
+          p_feed_posts: Json
+          p_friend_requests: Json
+          p_stories: Json
+        }
+        Returns: undefined
       }
       upsert_client_feature_flag: {
         Args: {

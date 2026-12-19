@@ -71,7 +71,6 @@ const PROFILE_PHOTO_ZOOM_MAX = 3;
 const GLOBAL_FEED_POST_LIMIT = 500;
 const GLOBAL_STORY_LIMIT = 500;
 const STORY_DURATION_HOURS = 24;
-const SOCIAL_GLOBAL_STATE_ID = true;
 const resolveContentVisibility = (value: unknown): SocialContentVisibility =>
   value === 'private' ? 'private' : 'public';
 
@@ -465,11 +464,7 @@ export function ProfilePage() {
     if (!isSocialGlobalStateAvailable()) return;
 
     try {
-      const { data, error } = await supabase
-        .from('social_global_state')
-        .select('friend_requests, chat_events')
-        .eq('id', SOCIAL_GLOBAL_STATE_ID)
-        .maybeSingle();
+      const { data, error } = await (supabase.rpc as any)('get_social_global_state');
 
       if (error) {
         if (isMissingSocialGlobalStateError(error)) {
@@ -482,20 +477,12 @@ export function ProfilePage() {
       const friendRequests = Array.isArray(data?.friend_requests) ? data.friend_requests : [];
       const chatEvents = Array.isArray(data?.chat_events) ? data.chat_events : [];
 
-      const { error: upsertError } = await (supabase
-        .from('social_global_state') as any)
-        .upsert(
-          {
-            id: SOCIAL_GLOBAL_STATE_ID,
-            feed_posts: sanitizePosts(nextPosts),
-            stories: sanitizeStories(nextStories),
-            friend_requests: friendRequests,
-            chat_events: chatEvents,
-            updated_by: profile.id,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'id' }
-        );
+      const { error: upsertError } = await (supabase.rpc as any)('sync_social_global_state', {
+        p_feed_posts: sanitizePosts(nextPosts),
+        p_stories: sanitizeStories(nextStories),
+        p_friend_requests: friendRequests,
+        p_chat_events: chatEvents,
+      });
 
       if (upsertError) {
         if (isMissingSocialGlobalStateError(upsertError)) {

@@ -65,11 +65,7 @@ export function BottomNav() {
     let pendingFriendRequests = 0;
     if (remoteSocialStateAvailableRef.current) {
       try {
-        const { data, error } = await supabase
-          .from('social_global_state')
-          .select('friend_requests')
-          .eq('id', true)
-          .maybeSingle();
+        const { data, error } = await (supabase.rpc as any)('get_social_global_state');
 
         if (error) {
           if (isMissingSocialGlobalStateError(error)) {
@@ -78,7 +74,7 @@ export function BottomNav() {
             console.error('Erro ao consultar solicitacoes pendentes:', error);
           }
         } else if (data) {
-          const requests = Array.isArray(data.friend_requests) ? data.friend_requests : [];
+          const requests: unknown[] = Array.isArray(data.friend_requests) ? data.friend_requests : [];
           const normalizedHandle = normalizeHandle(profile.handle || '');
           pendingFriendRequests = requests.filter((request) => {
             if (!request || typeof request !== 'object') return false;

@@ -236,7 +236,6 @@ const GLOBAL_CHAT_EVENT_LIMIT = 1000;
 const SEEN_CHAT_EVENT_LIMIT = 2000;
 const SEEN_FRIEND_REQUEST_LIMIT = 1200;
 const STORY_DURATION_HOURS = 24;
-const SOCIAL_GLOBAL_STATE_ID = true;
 const GLOBAL_SYNC_POLL_INTERVAL_MS = 3500;
 const PHONE_REGEX = /^[0-9()+\-\s]{8,20}$/;
 const FIT_CHAT_ENTRY_PATH = '/chat';
@@ -2021,11 +2020,7 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
     }
 
     try {
-      const { data, error } = await supabase
-        .from('social_global_state')
-        .select('feed_posts, stories, friend_requests, chat_events')
-        .eq('id', SOCIAL_GLOBAL_STATE_ID)
-        .maybeSingle();
+      const { data, error } = await (supabase.rpc as any)('get_social_global_state');
 
       if (error) {
         if (isMissingSocialGlobalStateError(error)) {
@@ -2040,34 +2035,6 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
       }
 
       if (!data) {
-        const emptySnapshot = createSanitizedGlobalSnapshot([], [], [], []);
-        const { error: upsertError } = await (supabase
-          .from('social_global_state') as any)
-          .upsert(
-            {
-              id: SOCIAL_GLOBAL_STATE_ID,
-              feed_posts: emptySnapshot.feed_posts,
-              stories: emptySnapshot.stories,
-              friend_requests: emptySnapshot.friend_requests,
-              chat_events: emptySnapshot.chat_events,
-              updated_by: profile.id,
-              updated_at: new Date().toISOString(),
-            },
-            { onConflict: 'id' }
-          );
-
-        if (upsertError) {
-          if (isMissingSocialGlobalStateError(upsertError)) {
-            disableSocialGlobalState();
-            setRemoteGlobalSyncEnabled(false);
-            setRemoteSnapshotLoaded(true);
-            return;
-          }
-          console.error('Erro ao inicializar snapshot social global:', upsertError);
-        } else {
-          lastGlobalSnapshotHashRef.current = getGlobalSnapshotHash(emptySnapshot);
-        }
-
         setRemoteSnapshotLoaded(true);
         return;
       }
@@ -2155,20 +2122,12 @@ export function SocialHub({ profile, defaultSection = 'friends', showSectionTabs
 
     let canceled = false;
     const syncTimer = window.setTimeout(async () => {
-      const { error } = await (supabase
-        .from('social_global_state') as any)
-        .upsert(
-          {
-            id: SOCIAL_GLOBAL_STATE_ID,
-            feed_posts: snapshot.feed_posts,
-            stories: snapshot.stories,
-            friend_requests: snapshot.friend_requests,
-            chat_events: snapshot.chat_events,
-            updated_by: profile.id,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'id' }
-        );
+      const { error } = await (supabase.rpc as any)('sync_social_global_state', {
+        p_feed_posts: snapshot.feed_posts,
+        p_stories: snapshot.stories,
+        p_friend_requests: snapshot.friend_requests,
+        p_chat_events: snapshot.chat_events,
+      });
 
       if (canceled) return;
 
