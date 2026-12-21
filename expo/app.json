@@ -32,7 +32,8 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.fitjourneytracker.vs2cg2"
+      "package": "app.fitjourneytracker.vs2cg2",
+      "versionCode": 2
     }
   }
 }
