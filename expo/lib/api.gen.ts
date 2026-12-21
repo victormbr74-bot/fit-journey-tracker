@@ -55,6 +55,45 @@ export function addWeight(input: AddWeightInput): Promise<AddWeightOutput> {
   return api.post<AddWeightOutput>(`/api/public/weights`, input);
 }
 
+export interface DeleteAccountOutput {
+  deleted: boolean;
+}
+export function deleteAccount(): Promise<DeleteAccountOutput> {
+  return api.delete<DeleteAccountOutput>(`/api/public/me`);
+}
+
+export interface GetDietPlanOutput {
+  name: string;
+  description: string;
+  dailyCalories: number;
+  bmr: number;
+  tdee: number;
+  deficit: number;
+  proteinGrams: number;
+  carbsGrams: number;
+  fatGrams: number;
+  meals: {
+    id: string;
+    name: string;
+    time: string;
+    totalCalories: number;
+    totalProtein: number;
+    totalCarbs: number;
+    totalFat: number;
+    items: {
+      name: string;
+      portion: string;
+      calories: number;
+      protein: number;
+      carbs: number;
+      fat: number;
+    }[];
+  }[];
+}
+export function getDietPlan(): Promise<GetDietPlanOutput> {
+  return api.get<GetDietPlanOutput>(`/api/public/diet-plan`);
+}
+
 export interface GetMeOutput {
   id: string;
   name: string;
@@ -74,6 +113,29 @@ export interface GetMeOutput {
 }
 export function getMe(): Promise<GetMeOutput> {
   return api.get<GetMeOutput>(`/api/public/me`);
+}
+
+export interface GetWorkoutPlanOutput {
+  name: string;
+  description: string;
+  daysPerWeek: number;
+  days: {
+    id: string;
+    dayName: string;
+    focus: string;
+    estimatedMinutes: number;
+    exercises: {
+      id: string;
+      name: string;
+      sets: number;
+      reps: string;
+      restSeconds: number;
+      muscleGroup: string;
+    }[];
+  }[];
+}
+export function getWorkoutPlan(): Promise<GetWorkoutPlanOutput> {
+  return api.get<GetWorkoutPlanOutput>(`/api/public/workout-plan`);
 }
 
 export interface ListRunsOutput {
@@ -103,4 +165,37 @@ export interface ListWeightsOutput {
 }
 export function listWeights(): Promise<ListWeightsOutput> {
   return api.get<ListWeightsOutput>(`/api/public/weights`);
+}
+
+export interface SaveMeInput {
+  name: string;
+  birthdate: string;
+  weightKg: number;
+  heightCm: number;
+  goal: "lose_weight" | "gain_muscle" | "maintain" | "endurance";
+  /**
+   * @maxItems 12
+   */
+  muscleGroups: string[];
+  trainingFrequency: number;
+}
+export interface SaveMeOutput {
+  id: string;
+  name: string;
+  handle: string;
+  email: string;
+  profileType: string;
+  birthdate: string | null;
+  age: number | null;
+  weightKg: number | null;
+  heightCm: number | null;
+  goal: string | null;
+  muscleGroups: string[];
+  trainingFrequency: number | null;
+  points: number;
+  hasPersonalPackage: boolean;
+  hasNutritionistPackage: boolean;
+}
+export function saveMe(input: SaveMeInput): Promise<SaveMeOutput> {
+  return api.put<SaveMeOutput>(`/api/public/me`, input);
 }

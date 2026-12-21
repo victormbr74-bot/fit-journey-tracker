@@ -106,3 +106,82 @@ export const toRun = (row: {
     recordedAt: iso(row.recorded_at),
   };
 };
+
+export const GoalId = z.enum(["lose_weight", "gain_muscle", "maintain", "endurance"]);
+
+export const ProfileInput = z.object({
+  name: z.string().trim().min(2).max(80),
+  birthdate: z.iso.date(),
+  weightKg: z.number().min(20).max(400),
+  heightCm: z.number().min(80).max(250),
+  goal: GoalId,
+  muscleGroups: z.array(z.string().max(30)).max(12),
+  trainingFrequency: z.number().int().min(1).max(7),
+});
+
+export function ageFromBirthdate(birthdate: string, today: Date = new Date()): number {
+  const born = new Date(`${birthdate}T00:00:00Z`);
+  let age = today.getUTCFullYear() - born.getUTCFullYear();
+  const beforeBirthday =
+    today.getUTCMonth() < born.getUTCMonth() ||
+    (today.getUTCMonth() === born.getUTCMonth() && today.getUTCDate() < born.getUTCDate());
+  if (beforeBirthday) age -= 1;
+  return Math.max(0, age);
+}
+
+export const WorkoutPlan = z.object({
+  name: z.string(),
+  description: z.string(),
+  daysPerWeek: z.number(),
+  days: z.array(
+    z.object({
+      id: z.string(),
+      dayName: z.string(),
+      focus: z.string(),
+      estimatedMinutes: z.number(),
+      exercises: z.array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          sets: z.number(),
+          reps: z.string(),
+          restSeconds: z.number(),
+          muscleGroup: z.string(),
+        }),
+      ),
+    }),
+  ),
+});
+
+export const DietPlan = z.object({
+  name: z.string(),
+  description: z.string(),
+  dailyCalories: z.number(),
+  bmr: z.number(),
+  tdee: z.number(),
+  deficit: z.number(),
+  proteinGrams: z.number(),
+  carbsGrams: z.number(),
+  fatGrams: z.number(),
+  meals: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      time: z.string(),
+      totalCalories: z.number(),
+      totalProtein: z.number(),
+      totalCarbs: z.number(),
+      totalFat: z.number(),
+      items: z.array(
+        z.object({
+          name: z.string(),
+          portion: z.string(),
+          calories: z.number(),
+          protein: z.number(),
+          carbs: z.number(),
+          fat: z.number(),
+        }),
+      ),
+    }),
+  ),
+});

@@ -207,6 +207,156 @@
       }
     },
     {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getDietPlan",
+      "method": "GET",
+      "path": "/api/public/diet-plan",
+      "file": "src/routes/api/public/diet-plan.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "dailyCalories": {
+            "type": "number"
+          },
+          "bmr": {
+            "type": "number"
+          },
+          "tdee": {
+            "type": "number"
+          },
+          "deficit": {
+            "type": "number"
+          },
+          "proteinGrams": {
+            "type": "number"
+          },
+          "carbsGrams": {
+            "type": "number"
+          },
+          "fatGrams": {
+            "type": "number"
+          },
+          "meals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "totalCalories": {
+                  "type": "number"
+                },
+                "totalProtein": {
+                  "type": "number"
+                },
+                "totalCarbs": {
+                  "type": "number"
+                },
+                "totalFat": {
+                  "type": "number"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "portion": {
+                        "type": "string"
+                      },
+                      "calories": {
+                        "type": "number"
+                      },
+                      "protein": {
+                        "type": "number"
+                      },
+                      "carbs": {
+                        "type": "number"
+                      },
+                      "fat": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "portion",
+                      "calories",
+                      "protein",
+                      "carbs",
+                      "fat"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "time",
+                "totalCalories",
+                "totalProtein",
+                "totalCarbs",
+                "totalFat",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "dailyCalories",
+          "bmr",
+          "tdee",
+          "deficit",
+          "proteinGrams",
+          "carbsGrams",
+          "fatGrams",
+          "meals"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getMe",
       "method": "GET",
       "path": "/api/public/me",
@@ -326,6 +476,99 @@
           "points",
           "hasPersonalPackage",
           "hasNutritionistPackage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getWorkoutPlan",
+      "method": "GET",
+      "path": "/api/public/workout-plan",
+      "file": "src/routes/api/public/workout-plan.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "daysPerWeek": {
+            "type": "number"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "dayName": {
+                  "type": "string"
+                },
+                "focus": {
+                  "type": "string"
+                },
+                "estimatedMinutes": {
+                  "type": "number"
+                },
+                "exercises": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sets": {
+                        "type": "number"
+                      },
+                      "reps": {
+                        "type": "string"
+                      },
+                      "restSeconds": {
+                        "type": "number"
+                      },
+                      "muscleGroup": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "sets",
+                      "reps",
+                      "restSeconds",
+                      "muscleGroup"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "dayName",
+                "focus",
+                "estimatedMinutes",
+                "exercises"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "daysPerWeek",
+          "days"
         ],
         "additionalProperties": false
       }
@@ -455,17 +698,203 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "saveMe",
+      "method": "PUT",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "birthdate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "weightKg": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 400
+          },
+          "heightCm": {
+            "type": "number",
+            "minimum": 80,
+            "maximum": 250
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "lose_weight",
+              "gain_muscle",
+              "maintain",
+              "endurance"
+            ]
+          },
+          "muscleGroups": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 30
+            }
+          },
+          "trainingFrequency": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          }
+        },
+        "required": [
+          "name",
+          "birthdate",
+          "weightKg",
+          "heightCm",
+          "goal",
+          "muscleGroups",
+          "trainingFrequency"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "profileType": {
+            "type": "string"
+          },
+          "birthdate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weightKg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "heightCm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "muscleGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trainingFrequency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "points": {
+            "type": "number"
+          },
+          "hasPersonalPackage": {
+            "type": "boolean"
+          },
+          "hasNutritionistPackage": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "handle",
+          "email",
+          "profileType",
+          "birthdate",
+          "age",
+          "weightKg",
+          "heightCm",
+          "goal",
+          "muscleGroups",
+          "trainingFrequency",
+          "points",
+          "hasPersonalPackage",
+          "hasNutritionistPackage"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/fitness.ts": "sha256:e6b036ad3b326e0431a7412f74ee2917d86559712a11d052f9204e7986da6cd3",
+    "src/lib/api-schemas/fitness.ts": "sha256:d9b32bb2d7d2affd56b875bdce219de1198ff7714fa0e0ad9afbb149a26cf20e",
+    "src/lib/dietGenerator.ts": "sha256:9d40d62e766d51808d661c8e64df574e4aa844130d5dcf58c9bb4964b7198f5d",
+    "src/lib/migration-auth.server.ts": "sha256:fc6f613a46dd8e1c246217193bec16c2ae0009385e363eb589e83fef2c24b496",
     "src/lib/points.ts": "sha256:2e7197c126980cfea4e6fe0ec1f21425b3c9e06dc3aaa525aa370ec4f9b53683",
-    "src/routes/api/public/me.ts": "sha256:9e14eb607a8c6055001203ba814c76b8e5b5735fa671cc8685db5d75254af221",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/workoutGenerator.ts": "sha256:a6edb4f08dc6956a3b086ac17911d3535b5f408f0d0b6749ff2579892bb5b274",
+    "src/routes/api/public/diet-plan.ts": "sha256:d20aa20051f182b117e560cb0917efdec14e2b545a62856d62a90a9c665e6763",
+    "src/routes/api/public/me.ts": "sha256:6081a2b657adb0ea4a33f6884cbea817d36cf1e532c157cddb23b4d82d6ccb7c",
     "src/routes/api/public/runs.ts": "sha256:dd93855dadc379c79b094cc60979141ef0a8b225e5acc22142515b9d0d7107ae",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
-    "src/routes/api/public/weights.ts": "sha256:6115ca919556a2b90bdca99342e06be90a6e0f14d97d5df0ccb1449af04fd5fd"
+    "src/routes/api/public/weights.ts": "sha256:6115ca919556a2b90bdca99342e06be90a6e0f14d97d5df0ccb1449af04fd5fd",
+    "src/routes/api/public/workout-plan.ts": "sha256:a3553d4fee826c6b18aaa36ead35583fad94ec6461a8819d725d818a32e722ac"
   }
 }

@@ -27,10 +27,12 @@ import { Route as RunningRouteImport } from './routes/running'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SocialRouteImport } from './routes/social'
 import { Route as WorkoutRouteImport } from './routes/workout'
+import { Route as ApiPublicDietPlanRouteImport } from './routes/api/public/diet-plan'
 import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
 import { Route as ApiPublicRunsRouteImport } from './routes/api/public/runs'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicWeightsRouteImport } from './routes/api/public/weights'
+import { Route as ApiPublicWorkoutPlanRouteImport } from './routes/api/public/workout-plan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -122,6 +124,11 @@ const WorkoutRoute = WorkoutRouteImport.update({
   path: '/workout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicDietPlanRoute = ApiPublicDietPlanRouteImport.update({
+  id: '/api/public/diet-plan',
+  path: '/api/public/diet-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
   id: '/api/public/me',
   path: '/api/public/me',
@@ -140,6 +147,11 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
 const ApiPublicWeightsRoute = ApiPublicWeightsRouteImport.update({
   id: '/api/public/weights',
   path: '/api/public/weights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWorkoutPlanRoute = ApiPublicWorkoutPlanRouteImport.update({
+  id: '/api/public/workout-plan',
+  path: '/api/public/workout-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -162,10 +174,12 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/social': typeof SocialRoute
   '/workout': typeof WorkoutRoute
+  '/api/public/diet-plan': typeof ApiPublicDietPlanRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/runs': typeof ApiPublicRunsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/weights': typeof ApiPublicWeightsRoute
+  '/api/public/workout-plan': typeof ApiPublicWorkoutPlanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -186,10 +200,12 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/social': typeof SocialRoute
   '/workout': typeof WorkoutRoute
+  '/api/public/diet-plan': typeof ApiPublicDietPlanRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/runs': typeof ApiPublicRunsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/weights': typeof ApiPublicWeightsRoute
+  '/api/public/workout-plan': typeof ApiPublicWorkoutPlanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -211,10 +227,12 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/social': typeof SocialRoute
   '/workout': typeof WorkoutRoute
+  '/api/public/diet-plan': typeof ApiPublicDietPlanRoute
   '/api/public/me': typeof ApiPublicMeRoute
   '/api/public/runs': typeof ApiPublicRunsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/weights': typeof ApiPublicWeightsRoute
+  '/api/public/workout-plan': typeof ApiPublicWorkoutPlanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -237,10 +255,12 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/workout'
+    | '/api/public/diet-plan'
     | '/api/public/me'
     | '/api/public/runs'
     | '/api/public/version'
     | '/api/public/weights'
+    | '/api/public/workout-plan'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -261,10 +281,12 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/workout'
+    | '/api/public/diet-plan'
     | '/api/public/me'
     | '/api/public/runs'
     | '/api/public/version'
     | '/api/public/weights'
+    | '/api/public/workout-plan'
   id:
     | '__root__'
     | '/'
@@ -285,10 +307,12 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/workout'
+    | '/api/public/diet-plan'
     | '/api/public/me'
     | '/api/public/runs'
     | '/api/public/version'
     | '/api/public/weights'
+    | '/api/public/workout-plan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -310,10 +334,12 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SocialRoute: typeof SocialRoute
   WorkoutRoute: typeof WorkoutRoute
+  ApiPublicDietPlanRoute: typeof ApiPublicDietPlanRoute
   ApiPublicMeRoute: typeof ApiPublicMeRoute
   ApiPublicRunsRoute: typeof ApiPublicRunsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicWeightsRoute: typeof ApiPublicWeightsRoute
+  ApiPublicWorkoutPlanRoute: typeof ApiPublicWorkoutPlanRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -444,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/diet-plan': {
+      id: '/api/public/diet-plan'
+      path: '/api/public/diet-plan'
+      fullPath: '/api/public/diet-plan'
+      preLoaderRoute: typeof ApiPublicDietPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/me': {
       id: '/api/public/me'
       path: '/api/public/me'
@@ -472,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWeightsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/workout-plan': {
+      id: '/api/public/workout-plan'
+      path: '/api/public/workout-plan'
+      fullPath: '/api/public/workout-plan'
+      preLoaderRoute: typeof ApiPublicWorkoutPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -494,10 +534,12 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SocialRoute: SocialRoute,
   WorkoutRoute: WorkoutRoute,
+  ApiPublicDietPlanRoute: ApiPublicDietPlanRoute,
   ApiPublicMeRoute: ApiPublicMeRoute,
   ApiPublicRunsRoute: ApiPublicRunsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicWeightsRoute: ApiPublicWeightsRoute,
+  ApiPublicWorkoutPlanRoute: ApiPublicWorkoutPlanRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
