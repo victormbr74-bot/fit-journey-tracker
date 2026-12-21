@@ -27,6 +27,10 @@ import { Route as RunningRouteImport } from './routes/running'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SocialRouteImport } from './routes/social'
 import { Route as WorkoutRouteImport } from './routes/workout'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicRunsRouteImport } from './routes/api/public/runs'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicWeightsRouteImport } from './routes/api/public/weights'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -118,6 +122,26 @@ const WorkoutRoute = WorkoutRouteImport.update({
   path: '/workout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRunsRoute = ApiPublicRunsRouteImport.update({
+  id: '/api/public/runs',
+  path: '/api/public/runs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWeightsRoute = ApiPublicWeightsRouteImport.update({
+  id: '/api/public/weights',
+  path: '/api/public/weights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -138,6 +162,10 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/social': typeof SocialRoute
   '/workout': typeof WorkoutRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/runs': typeof ApiPublicRunsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/weights': typeof ApiPublicWeightsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,6 +186,10 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/social': typeof SocialRoute
   '/workout': typeof WorkoutRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/runs': typeof ApiPublicRunsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/weights': typeof ApiPublicWeightsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,6 +211,10 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/social': typeof SocialRoute
   '/workout': typeof WorkoutRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/runs': typeof ApiPublicRunsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/weights': typeof ApiPublicWeightsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,6 +237,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/workout'
+    | '/api/public/me'
+    | '/api/public/runs'
+    | '/api/public/version'
+    | '/api/public/weights'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -221,6 +261,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/workout'
+    | '/api/public/me'
+    | '/api/public/runs'
+    | '/api/public/version'
+    | '/api/public/weights'
   id:
     | '__root__'
     | '/'
@@ -241,6 +285,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/social'
     | '/workout'
+    | '/api/public/me'
+    | '/api/public/runs'
+    | '/api/public/version'
+    | '/api/public/weights'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -262,6 +310,10 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SocialRoute: typeof SocialRoute
   WorkoutRoute: typeof WorkoutRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicRunsRoute: typeof ApiPublicRunsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicWeightsRoute: typeof ApiPublicWeightsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -392,6 +444,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/runs': {
+      id: '/api/public/runs'
+      path: '/api/public/runs'
+      fullPath: '/api/public/runs'
+      preLoaderRoute: typeof ApiPublicRunsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/weights': {
+      id: '/api/public/weights'
+      path: '/api/public/weights'
+      fullPath: '/api/public/weights'
+      preLoaderRoute: typeof ApiPublicWeightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -414,6 +494,10 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SocialRoute: SocialRoute,
   WorkoutRoute: WorkoutRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicRunsRoute: ApiPublicRunsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicWeightsRoute: ApiPublicWeightsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

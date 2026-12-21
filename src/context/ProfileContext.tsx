@@ -11,6 +11,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
 import { isValidHandle, normalizeHandle, toHandle } from '@/lib/handleUtils';
+import { pointsForRun, pointsForWeightEntry } from '@/lib/points';
 import {
   UserProfile,
   WeightEntry,
@@ -1278,7 +1279,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
 
       // Update profile weight
       if (profile) {
-        await updateProfile({ weight, points: (profile.points || 0) + 10 });
+        await updateProfile({ weight, points: (profile.points || 0) + pointsForWeightEntry() });
       }
 
       return { error: null };
@@ -1307,7 +1308,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
       await fetchRunSessions();
 
       // Award points
-      const pointsEarned = Math.floor(session.distance * 20);
+      const pointsEarned = pointsForRun(session.distance);
       if (profile) {
         await updateProfile({ points: (profile.points || 0) + pointsEarned });
       }
