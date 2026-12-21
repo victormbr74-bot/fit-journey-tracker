@@ -33,7 +33,7 @@
     ],
     "android": {
       "package": "app.fitjourneytracker.vs2cg2",
-      "versionCode": 2
+      "versionCode": 3
     }
   }
 }
