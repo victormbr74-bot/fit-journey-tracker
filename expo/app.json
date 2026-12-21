@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Fit Journey Tracker",
+    "slug": "p2e16471938ef4cde8190d9dfd4620864",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "p2e16471938ef4cde8190d9dfd4620864",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.fitjourneytracker.vs2cg2"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.fitjourneytracker.vs2cg2"
+    }
+  }
+}
