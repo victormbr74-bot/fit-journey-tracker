@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "SouFIT: Treino e Dieta",
+        "subtitle": "Corrida e saúde na sua conta",
+        "description": "Treino, dieta e corrida em um só lugar.\n\nO SouFIT conecta o app à mesma conta que você já usa no site. Entre com seu login e continue de onde parou, sem precisar começar do zero.\n\nTudo o que você usa para cuidar da sua rotina fica reunido em um único acesso: o plano de treino, a alimentação e o acompanhamento das suas corridas.\n\nAbra o app e siga em frente com a sua conta sempre sincronizada entre o celular e o computador.",
+        "keywords": [
+          "fitness",
+          "exercício",
+          "musculação",
+          "academia",
+          "alimentação",
+          "emagrecer",
+          "running",
+          "atividade",
+          "rotina",
+          "metas"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "SouFIT: Treino e Dieta",
+        "shortDescription": "Treino, dieta e corrida na mesma conta que você já usa no site.",
+        "fullDescription": "SouFIT reúne treino, dieta e corrida em um só aplicativo, ligado à mesma conta do site.\n\nSe você já tem cadastro na versão web, basta entrar com o seu login. Seus dados ficam sincronizados, então dá para alternar entre o celular e o computador sem perder o fio da meada.\n\nO que você encontra no app:\n\n- Treino: acesso ao seu plano de exercícios na palma da mão.\n- Dieta: sua alimentação organizada junto com o resto da rotina.\n- Corrida: um espaço dedicado para quem gosta de correr.\n- Conta única: o mesmo acesso do site, sem cadastro duplicado.\n\nA proposta é simples: concentrar a rotina de saúde e de atividade física em um só lugar. Em vez de usar várias ferramentas separadas, você abre o aplicativo e encontra tudo conectado.\n\nO app também pode enviar notificações para ajudar você a manter a constância nos seus objetivos.\n\nBaixe, entre com a sua conta e continue de onde parou."
+      }
+    }
+  }
+}
