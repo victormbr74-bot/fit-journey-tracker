@@ -18,8 +18,9 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, useAppColorScheme, useThemeColors } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { AccountProvider } from "../lib/account";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -58,6 +59,13 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const colors = useThemeColors();
+  const pushedHeader = {
+    headerShown: true,
+    headerShadowVisible: false,
+    headerBackTitle: "Voltar",
+    headerStyle: Platform.OS === "web" ? { backgroundColor: colors.background } : undefined,
+  };
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -88,12 +96,16 @@ export default function RootLayout() {
                 <StatusBar style="auto" />
                 <ExpandHost>
                   <LovableApiGate>
-                    <Stack
-                      screenOptions={{
-                        headerShown: false,
-                        ...platformStackOptions,
-                      }}
-                    />
+                    <AccountProvider>
+                      <Stack
+                        screenOptions={{
+                          headerShown: false,
+                          ...platformStackOptions,
+                        }}
+                      >
+                        <Stack.Screen name="perfil" options={{ ...pushedHeader, title: "Perfil" }} />
+                      </Stack>
+                    </AccountProvider>
                   </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />

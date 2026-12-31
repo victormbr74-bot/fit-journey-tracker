@@ -29,7 +29,13 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O SouFIT usa sua localização para marcar o percurso, a distância e a velocidade da sua corrida."
+        }
+      ]
     ],
     "android": {
       "package": "app.fitjourneytracker.vs2cg2",
